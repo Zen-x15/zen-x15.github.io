@@ -141,9 +141,17 @@ td li{margin:0 0 4px}
 /* Contact */
 .mail{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .mail code{font:600 .95rem var(--f-mono);user-select:all;overflow-wrap:anywhere}
+@media (max-width:420px){.mail code{font-size:.8rem}}
 .mail .btn{padding:6px 14px;font-size:.85rem}
 #copied{font-size:.85rem;color:var(--mute)}
 #contact table{min-width:0}
+
+/* Back to top */
+.totop{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:20;display:inline-flex;align-items:center;gap:8px;padding:10px 16px 10px 12px;border:1.5px solid var(--ink);border-radius:999px;background:var(--ink);color:var(--paper);font:600 .85rem/1 var(--f-body);cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.18);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility .2s}
+.totop.show{opacity:1;visibility:visible;transform:none}
+.totop:hover{background:var(--accent);border-color:var(--accent)}
+.totop svg{width:16px;height:16px;flex:none}
+@media (prefers-reduced-motion:reduce){.totop{transition:none}}
 
 footer{margin-top:24px;padding-top:14px;border-top:3px solid var(--ink);display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;font-size:.82rem;color:var(--mute)}
 
@@ -388,6 +396,8 @@ footer{margin-top:24px;padding-top:14px;border-top:3px solid var(--ink);display:
 </footer>
 </div>
 
+<button type="button" class="totop" id="totop"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to top</button>
+
 <script>
 /* Circuit board hero */
 (function(){
@@ -575,6 +585,18 @@ footer{margin-top:24px;padding-top:14px;border-top:3px solid var(--ink);display:
   function sel(){var r=document.createRange();r.selectNodeContents(addr);var s=window.getSelection();s.removeAllRanges();s.addRange(r);msg.textContent='Selected. Copy it with your keyboard or menu.';}
   btn.addEventListener('click',function(){
     try{navigator.clipboard.writeText(addr.textContent).then(function(){msg.textContent='Copied';},sel);}catch(e){sel();}
+  });
+})();
+
+/* Back to top */
+(function(){
+  var b=document.getElementById('totop'); if(!b) return;
+  function upd(){b.classList.toggle('show',(window.scrollY||document.documentElement.scrollTop)>600);}
+  window.addEventListener('scroll',upd,{passive:true}); upd();
+  b.addEventListener('click',function(){
+    var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({top:0,behavior:still?'auto':'smooth'});
+    var h=document.getElementById('name'); if(h){h.setAttribute('tabindex','-1'); h.focus({preventScroll:true});}
   });
 })();
 </script>
