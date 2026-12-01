@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Portfolio of Amirul Zakuan bin Zahini, Artificial Intelligence student at Universiti Teknologi Malaysia.">
+<title>Amirul Zakuan Datasheet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: a component datasheet. Running header, numbered sections with a title column on the left,
+   and one bold moment: a live circuit board in the hero where signals pass through the AZ-25 chip. */
+:root{
+  --paper:#f4f7f6; --ink:#0f1a17; --mute:#55645f; --line:#d2dcd8; --surface:#e8eeec;
+  --accent:#9c561c; --signal:#0e8f6a;
+  --pkg:#1d2623; --pkg-ink:#e9f0ed; --metal:#8e9995;
+  --board:#0f3a2d; --trace:#c98a4b; --glow:#8ff5cf; --chip:#111916; --chip-ink:#dfe9e5;
+  --cold:#2f6fb0; --warm:#0e8f6a; --hot:#c4502f;
+  --f-display:"Archivo","Arial Narrow",Arial,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#0e1413; --ink:#e4ece9; --mute:#9aaba5; --line:#2a3633; --surface:#151e1c;
+  --accent:#e39a5d; --signal:#4fd3a5;
+  --pkg:#26312d; --pkg-ink:#e9f0ed; --metal:#7d8a86;
+  --board:#0c3126; --trace:#c98a4b; --glow:#8ff5cf; --chip:#0a100e; --chip-ink:#dfe9e5;
+  --cold:#6fa8e0; --warm:#4fd3a5; --hot:#f08a66; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0e1413; --ink:#e4ece9; --mute:#9aaba5; --line:#2a3633; --surface:#151e1c;
+  --accent:#e39a5d; --signal:#4fd3a5;
+  --pkg:#26312d; --pkg-ink:#e9f0ed; --metal:#7d8a86;
+  --board:#0c3126; --trace:#c98a4b; --glow:#8ff5cf; --chip:#0a100e; --chip-ink:#dfe9e5;
+  --cold:#6fa8e0; --warm:#4fd3a5; --hot:#f08a66; color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font:16.5px/1.65 var(--f-body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+.wrap{max-width:1080px;margin:0 auto}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--signal);outline-offset:3px;border-radius:3px}
+h1,h2,h3{font-family:var(--f-display);margin:0;text-wrap:balance}
+
+/* Running header */
+.runhead{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;padding:14px 0 10px;border-bottom:3px solid var(--ink);font-size:.82rem;color:var(--mute)}
+.runhead b{color:var(--ink);font-weight:600}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 48px;align-items:center;padding-block:48px 36px}
+.partno{display:inline-flex;gap:10px;align-items:center;font-family:var(--f-mono);font-size:.78rem;font-weight:600;border:1.5px solid var(--ink);border-radius:3px;padding:3px 10px;margin-bottom:22px}
+.partno span{color:var(--mute);font-weight:500}
+h1{font-stretch:125%;font-variation-settings:"wdth" 125;font-weight:800;font-size:clamp(2.3rem,5.6vw,4.3rem);line-height:.98;letter-spacing:-.02em}
+.role{font-family:var(--f-display);font-weight:600;font-size:1.12rem;margin:18px 0 10px}
+.lead{color:var(--mute);max-width:50ch;margin:0}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border:1.5px solid var(--ink);border-radius:4px;color:var(--ink);background:transparent;text-decoration:none;font:600 .95rem/1.2 var(--f-body);cursor:pointer}
+.btn:hover{background:var(--surface)}
+.btn.primary{background:var(--ink);color:var(--paper)}
+.btn.primary:hover{background:var(--accent);border-color:var(--accent)}
+.board{margin:0;min-width:0}
+.board canvas{display:block;width:100%;height:clamp(300px,40vw,440px);border-radius:14px;background:var(--board);touch-action:pan-y;cursor:crosshair}
+.board figcaption{font-size:.85rem;color:var(--mute);margin-top:10px}
+
+/* Contents */
+.toc{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0}
+.toc ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 22px;font-size:.92rem}
+.toc a{color:var(--ink);text-decoration:none}
+.toc a:hover{color:var(--accent)}
+.toc a span{font-family:var(--f-mono);color:var(--accent);margin-right:6px;font-size:.82rem}
+
+/* Sections */
+.sec{display:grid;grid-template-columns:220px minmax(0,1fr);gap:10px 44px;padding-block:44px;border-top:1px solid var(--line)}
+.toc + .sec{border-top:0}
+.sec-head .num{display:block;font-family:var(--f-mono);font-weight:600;color:var(--accent);font-size:.85rem;margin-bottom:6px}
+.sec-head h2{font-stretch:112%;font-variation-settings:"wdth" 112;font-weight:700;font-size:1.4rem;line-height:1.2}
+.sec-head p{color:var(--mute);font-size:.9rem;margin:8px 0 0;max-width:28ch}
+.body{min-width:0}
+.body > p{max-width:66ch;margin:0 0 14px}
+h3{font-weight:700;font-size:1.1rem;line-height:1.3}
+
+.features{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:14px 36px}
+.features li{position:relative;padding-left:24px}
+.features li::before{content:"";position:absolute;left:0;top:.55em;width:9px;height:9px;border:2px solid var(--accent);border-radius:2px}
+
+.edu{display:grid;gap:0;margin-top:22px}
+.edu > div{display:grid;grid-template-columns:130px minmax(0,1fr);gap:4px 20px;padding:14px 0;border-top:1px solid var(--line)}
+.edu > div:last-child{border-bottom:1px solid var(--line)}
+.edu .when{color:var(--mute);font-variant-numeric:tabular-nums;font-size:.92rem}
+.edu p{margin:2px 0 0;color:var(--mute);font-size:.95rem}
+
+/* Tables */
+.tbl{overflow-x:auto;margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:.94rem;min-width:540px}
+th{text-align:left;font-weight:600;font-size:.85rem;border-bottom:2px solid var(--ink);padding:8px 14px 8px 0;white-space:nowrap}
+td{border-bottom:1px solid var(--line);padding:11px 14px 11px 0;vertical-align:top}
+td.val{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+td.pin{font-family:var(--f-mono);color:var(--accent);font-weight:600;width:3em}
+td ul{margin:0;padding-left:18px}
+td li{margin:0 0 4px}
+.tcap{font-size:.85rem;color:var(--mute);margin:0 0 10px}
+
+/* Pinout */
+.pinout{display:grid;grid-template-columns:minmax(0,1fr) clamp(86px,15vw,140px) minmax(0,1fr);margin:6px 0 30px}
+.pins{list-style:none;margin:0;padding:16px 0;display:grid;gap:12px}
+.pins li{display:flex;align-items:center;gap:8px;min-height:36px;font-size:.92rem;line-height:1.25}
+.pins.l li{justify-content:flex-end;text-align:right}
+.pins .pl{min-width:0}
+.pins .pn{font-family:var(--f-mono);font-size:.74rem;color:var(--mute);min-width:1.3em;text-align:center;flex:none}
+.pins .stub{width:clamp(12px,3vw,28px);height:5px;background:var(--metal);border-radius:1px;flex:none}
+.pkg{position:relative;background:var(--pkg);color:var(--pkg-ink);border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14px 6px;gap:4px}
+.pkg::before{content:"";position:absolute;top:-1px;left:50%;width:24px;height:12px;transform:translateX(-50%);background:var(--paper);border-radius:0 0 12px 12px}
+.pkg i{position:absolute;top:14px;left:12px;width:8px;height:8px;border-radius:50%;background:var(--pkg-ink);opacity:.55}
+.pkg b{font-family:var(--f-mono);font-size:clamp(.82rem,2vw,1.02rem)}
+.pkg small{font-size:.72rem;opacity:.75}
+
+/* Application examples */
+.app{padding-block:26px;border-top:1px solid var(--line)}
+.app:first-child{padding-top:0;border-top:0}
+.app-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.tags{font-size:.85rem;color:var(--mute)}
+.status{font-size:.75rem;font-weight:600;border:1.5px solid var(--accent);color:var(--accent);border-radius:999px;padding:1px 10px}
+.app > p{max-width:66ch;margin:8px 0 0}
+.flow{display:flex;align-items:stretch;margin:18px 0 6px}
+.blk{flex:1 1 0;min-width:0;border:1.5px solid var(--ink);border-radius:6px;padding:10px 12px;font-size:.86rem;line-height:1.4;background:var(--paper)}
+.blk b{display:block;font-family:var(--f-display);font-size:.92rem;margin-bottom:4px}
+.blk ul{margin:0;padding-left:16px}
+.blk.core{background:var(--pkg);color:var(--pkg-ink);border-color:var(--pkg)}
+.arr{flex:0 0 30px;align-self:center;height:2px;background:var(--ink);position:relative}
+.arr::after{content:"";position:absolute;right:-1px;top:-5px;border-left:8px solid var(--ink);border-top:6px solid transparent;border-bottom:6px solid transparent}
+.fig{margin:20px 0 0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px}
+.fig svg{display:block;width:100%;height:auto}
+.fig label{display:block;font-weight:600;margin:8px 0 4px}
+.fig input{width:100%;accent-color:var(--signal)}
+.fig output{display:block;margin-top:6px;font-variant-numeric:tabular-nums}
+.fig figcaption{font-size:.85rem;color:var(--mute);margin-top:10px}
+.fig figcaption b{color:var(--ink)}
+
+/* Contact */
+.mail{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.mail code{font:600 .95rem var(--f-mono);user-select:all;overflow-wrap:anywhere}
+.mail .btn{padding:6px 14px;font-size:.85rem}
+#copied{font-size:.85rem;color:var(--mute)}
+#contact table{min-width:0}
+
+footer{margin-top:24px;padding-top:14px;border-top:3px solid var(--ink);display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;font-size:.82rem;color:var(--mute)}
+
+@media (max-width:860px){.hero{grid-template-columns:minmax(0,1fr);padding-block:36px 28px}}
+@media (max-width:760px){.sec{grid-template-columns:minmax(0,1fr);padding-block:36px}.sec-head p{max-width:none}}
+@media (max-width:640px){
+  .flow{flex-direction:column}
+  .arr{flex:0 0 26px;width:2px;height:26px}
+  .arr::after{right:auto;left:-5px;top:auto;bottom:-1px;border-left:6px solid transparent;border-right:6px solid transparent;border-top:8px solid var(--ink);border-bottom:0}
+  .edu > div{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+<header class="runhead">
+  <span><b>Amirul Zakuan bin Zahini</b></span>
+  <span>Preliminary datasheet, Rev. 0.5, December 2026</span>
+</header>
+
+<section class="hero" aria-labelledby="name">
+  <div>
+    <div class="partno">AZ-25 <span>Intelligent systems, student grade</span></div>
+    <h1 id="name">Amirul Zakuan bin Zahini</h1>
+    <p class="role">Artificial Intelligence student, Universiti Teknologi Malaysia</p>
+    <p class="lead">I trained in electrical and electronics engineering, then moved into AI. I build systems where sensors, circuits and intelligent control work together.</p>
+    <div class="actions">
+      <a class="btn primary" href="#applications">See my projects</a>
+      <a class="btn" href="https://github.com/zen-x15" target="_blank" rel="noopener">GitHub: zen-x15</a>
+    </div>
+  </div>
+  <figure class="board">
+    <canvas id="board" role="img" aria-label="Animated circuit board. Signals travel along copper traces into a chip labelled AZ-25 and out to glowing output nodes."></canvas>
+    <figcaption>Signals enter from the left and top, pass through the chip and light the output nodes. Move your pointer over the board, or tap it, to send your own.</figcaption>
+  </figure>
+</section>
+
+<nav class="toc" aria-label="Contents">
+  <ol>
+    <li><a href="#features"><span>1</span>Features</a></li>
+    <li><a href="#description"><span>2</span>Description</a></li>
+    <li><a href="#figures"><span>3</span>Key figures</a></li>
+    <li><a href="#pins"><span>4</span>Pin configuration</a></li>
+    <li><a href="#applications"><span>5</span>Application examples</a></li>
+    <li><a href="#revisions"><span>6</span>Revision history</a></li>
+    <li><a href="#contact"><span>7</span>Contact</a></li>
+  </ol>
+</nav>
+
+<section class="sec" id="features">
+  <div class="sec-head"><span class="num">1</span><h2>Features</h2></div>
+  <div class="body">
+    <ul class="features">
+      <li>CGPA 3.90 in Year 1 of the Bachelor of Artificial Intelligence at UTM</li>
+      <li>Electrical and electronics foundation, CGPA 4.00 at matriculation</li>
+      <li>Hands-on with fuzzy logic, GA and PSO optimization, and neural networks</li>
+      <li>Builds on real hardware with Arduino and micro:bit</li>
+      <li>Rugby, 2nd place at state level, and the national-level Infohunt Challenge</li>
+      <li>Speaks Malay and English (MUET Band 4), learning Japanese</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="description">
+  <div class="sec-head"><span class="num">2</span><h2>Description</h2><p>About me and my education.</p></div>
+  <div class="body">
+    <p>I started in Electrical and Electronics Engineering at Kolej Matrikulasi Kejuruteraan Johor, then moved into AI because I wanted to innovate with intelligence. I believe combining electronics with intelligent methods can produce inventions that are more efficient, precise, accurate and strong.</p>
+    <p>AI and IoT is where my two backgrounds meet. I want to work and learn alongside engineers who share that goal.</p>
+    <div class="edu">
+      <div><span class="when">2025 to present</span><div><h3>Universiti Teknologi Malaysia</h3><p>Bachelor of Artificial Intelligence with honours. Courses include Data Structures and Algorithms, Computational Intelligence, Computer Systems and Networks, and Statistical Methods.</p></div></div>
+      <div><span class="when">2024 to 2025</span><div><h3>Kolej Matrikulasi Kejuruteraan Johor</h3><p>Matriculation in Electrical and Electronics Engineering.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="figures">
+  <div class="sec-head"><span class="num">3</span><h2>Key figures</h2><p>Results and rankings.</p></div>
+  <div class="body">
+    <p class="tcap">Table 1. Key figures</p>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Parameter</th><th>Value</th><th>Conditions</th></tr></thead>
+        <tbody>
+          <tr><td>Cumulative GPA</td><td class="val">3.90</td><td>UTM, Bachelor of Artificial Intelligence, Year 1</td></tr>
+          <tr><td>Matriculation CGPA</td><td class="val">4.00</td><td>KMK Johor, Electrical and Electronics Engineering</td></tr>
+          <tr><td>English proficiency</td><td class="val">MUET Band 4</td><td>Malaysian University English Test</td></tr>
+          <tr><td>Rugby</td><td class="val">2nd place</td><td>State level, 2023</td></tr>
+          <tr><td>Highest competition level</td><td class="val">National</td><td>Infohunt Challenge, 2023</td></tr>
+          <tr><td>STEM Creator Competition</td><td class="val">4th place</td><td>Dengue prevention system, 2024</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="pins">
+  <div class="sec-head"><span class="num">4</span><h2>Pin configuration</h2><p>My skills, and where I used each one.</p></div>
+  <div class="body">
+    <div class="pinout" role="img" aria-label="Skills drawn as the eight pins of a chip. The same list is in Table 2.">
+      <ul class="pins l" aria-hidden="true">
+        <li><span class="pl">Python</span><span class="pn">1</span><span class="stub"></span></li>
+        <li><span class="pl">Fuzzy logic</span><span class="pn">2</span><span class="stub"></span></li>
+        <li><span class="pl">GA and PSO</span><span class="pn">3</span><span class="stub"></span></li>
+        <li><span class="pl">Machine learning</span><span class="pn">4</span><span class="stub"></span></li>
+      </ul>
+      <div class="pkg" aria-hidden="true"><i></i><b>AZ-25</b><small>DIP-8</small></div>
+      <ul class="pins r" aria-hidden="true">
+        <li><span class="stub"></span><span class="pn">8</span><span class="pl">micro:bit</span></li>
+        <li><span class="stub"></span><span class="pn">7</span><span class="pl">Arduino</span></li>
+        <li><span class="stub"></span><span class="pn">6</span><span class="pl">Statistics</span></li>
+        <li><span class="stub"></span><span class="pn">5</span><span class="pl">Networking</span></li>
+      </ul>
+    </div>
+    <p class="tcap">Table 2. Pin description</p>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Pin</th><th>Skill</th><th>Where I used it</th></tr></thead>
+        <tbody>
+          <tr><td class="pin">1</td><td>Python</td><td>Fuzzy feeding controller, GA and PSO comparison, Pillow infographics of sorting algorithms</td></tr>
+          <tr><td class="pin">2</td><td>Fuzzy logic</td><td>Mamdani controller for smart aquaculture feeding, built with scikit-fuzzy</td></tr>
+          <tr><td class="pin">3</td><td>GA and PSO</td><td>Genetic Algorithm and Binary PSO compared for delivery location selection</td></tr>
+          <tr><td class="pin">4</td><td>Machine learning</td><td>CNN training with Keras and TensorFlow, waste image classification</td></tr>
+          <tr><td class="pin">5</td><td>Networking</td><td>VLSM subnetting and routing between subnets on micro:bit</td></tr>
+          <tr><td class="pin">6</td><td>Statistics</td><td>ANOVA, chi-square, t-tests and regression in Statistical Methods</td></tr>
+          <tr><td class="pin">7</td><td>Arduino</td><td>Dengue prevention system for the STEM Creator Competition</td></tr>
+          <tr><td class="pin">8</td><td>micro:bit</td><td>MicroPython routing project and music programs</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="applications">
+  <div class="sec-head"><span class="num">5</span><h2>Application examples</h2><p>Projects I have built.</p></div>
+  <div class="body">
+    <article class="app">
+      <div class="app-top"><h3>Smart aquaculture feeding controller</h3><span class="tags">Python, scikit-fuzzy, group project</span></div>
+      <p>A Mamdani fuzzy logic controller that decides how much to feed fish from four readings, and acts automatically at set thresholds.</p>
+      <div class="flow" role="img" aria-label="Block diagram: four inputs go into the Mamdani fuzzy controller, which outputs a feed amount.">
+        <div class="blk"><b>Inputs</b><ul><li>Water temperature</li><li>Fish appetite</li><li>Time since feeding</li><li>Dissolved oxygen</li></ul></div>
+        <span class="arr"></span>
+        <div class="blk core"><b>Mamdani controller</b>Fuzzify the readings, apply the rule base, then defuzzify</div>
+        <span class="arr"></span>
+        <div class="blk"><b>Output</b>Feed amount</div>
+      </div>
+      <figure class="fig">
+        <svg viewBox="0 0 600 230" role="img" aria-label="Membership curves for cold, warm and hot water temperature, with a marker at the selected temperature">
+          <g stroke-width="3" fill="none" stroke-linejoin="round">
+            <path d="M30 40 L246 190" stroke="var(--cold)"/>
+            <path d="M138 190 L289 40 L440 190" stroke="var(--warm)"/>
+            <path d="M332 190 L462 40 L570 40" stroke="var(--hot)"/>
+          </g>
+          <line x1="30" y1="190" x2="570" y2="190" stroke="var(--line)" stroke-width="2"/>
+          <g fill="var(--mute)" font-size="13" text-anchor="middle">
+            <text x="30" y="212">15</text><text x="138" y="212">20</text><text x="246" y="212">25</text><text x="354" y="212">30</text><text x="462" y="212">35</text><text x="562" y="212">40 °C</text>
+          </g>
+          <g font-size="14" font-weight="600">
+            <text x="40" y="30" fill="var(--cold)">cold</text><text x="268" y="30" fill="var(--warm)">warm</text><text x="522" y="30" fill="var(--hot)">hot</text>
+          </g>
+          <line id="mk" x1="289" y1="18" x2="289" y2="190" stroke="var(--ink)" stroke-width="2" stroke-dasharray="5 4"/>
+        </svg>
+        <label for="temp">Water temperature: <span id="tv">27</span> °C</label>
+        <input id="temp" type="range" min="15" max="40" step="0.5" value="27">
+        <output id="mem" for="temp" aria-live="polite"></output>
+        <figcaption><b>Figure 1.</b> How one temperature reading belongs partly to more than one set. Illustrative curves, not the project's exact rule base.</figcaption>
+      </figure>
+    </article>
+
+    <article class="app">
+      <div class="app-top"><h3>micro:bit networking project</h3><span class="tags">MicroPython, routing</span></div>
+      <p>A router that lets devices on separate subnets talk to each other and handles lost packets.</p>
+      <div class="flow" role="img" aria-label="Block diagram: a device on subnet A sends to the micro:bit router, which forwards to a device on subnet B.">
+        <div class="blk"><b>Subnet A</b>Sending device</div>
+        <span class="arr"></span>
+        <div class="blk core"><b>micro:bit router</b>Reads the packet, checks the subnet, forwards it and handles lost packets</div>
+        <span class="arr"></span>
+        <div class="blk"><b>Subnet B</b>Receiving device</div>
+      </div>
+    </article>
+
+    <article class="app">
+      <div class="app-top"><h3>GA and Binary PSO comparison</h3><span class="tags">Python, Google Colab</span></div>
+      <p>Compared a Genetic Algorithm with Binary Particle Swarm Optimization for choosing delivery locations.</p>
+    </article>
+
+    <article class="app">
+      <div class="app-top"><h3>Dengue prevention system</h3><span class="tags">Arduino, STEM Creator Competition, 4th place</span></div>
+      <p>A hardware project built with Arduino to help prevent dengue, entered in the STEM Creator Competition.</p>
+    </article>
+
+    <article class="app">
+      <div class="app-top"><h3>Recyclable waste image classification</h3><span class="tags">CNN, Keras, TensorFlow, pair project</span><span class="status">In progress</span></div>
+      <p>Training an image classifier on the Kaggle Recyclable and Household Waste Classification dataset for the Machine Learning course.</p>
+    </article>
+  </div>
+</section>
+
+<section class="sec" id="revisions">
+  <div class="sec-head"><span class="num">6</span><h2>Revision history</h2><p>Leadership and activities, newest first.</p></div>
+  <div class="body">
+    <p class="tcap">Table 3. Revision history</p>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Rev.</th><th>Year</th><th>Changes</th></tr></thead>
+        <tbody>
+          <tr><td class="pin">0.5</td><td class="val">2026</td><td><ul><li>Volunteered at the flood relief camp in Pulau Pangkor, clearing damaged belongings and cleaning homes</li><li>Finished Year 1 at UTM with a CGPA of 3.90</li></ul></td></tr>
+          <tr><td class="pin">0.4</td><td class="val">2025</td><td><ul><li>Started the Bachelor of Artificial Intelligence at UTM</li><li>UniGames UTM 2025, 4x4 race and 5 km race, planning strategy and scoring points for the faculty</li></ul></td></tr>
+          <tr><td class="pin">0.3</td><td class="val">2024</td><td><ul><li>Peer-Assisted Learning Leader in Chemistry, guiding juniors and coursemates</li><li>STEM Creator Competition, 4th place</li><li>Crew Media, editing highlight videos of college activities</li></ul></td></tr>
+          <tr><td class="pin">0.2</td><td class="val">2023</td><td><ul><li>Rugby, 2nd place at state level, leading the team and planning tactics</li><li>Infohunt Challenge at national level</li></ul></td></tr>
+          <tr><td class="pin">0.1</td><td class="val">2022</td><td><ul><li>Malaysian Future Leader School leadership training</li><li>Prefect (Librarian), keeping students informed and looking after the library</li></ul></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="contact">
+  <div class="sec-head"><span class="num">7</span><h2>Contact</h2><p>I'm applying for the Infineon scholarship and would be glad to talk.</p></div>
+  <div class="body">
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Channel</th><th>Details</th></tr></thead>
+        <tbody>
+          <tr><td>Email</td><td><div class="mail"><code id="addr">amirulzakuan.zahini@gmail.com</code><button type="button" class="btn" id="copy">Copy email</button><span id="copied" role="status"></span></div></td></tr>
+          <tr><td>GitHub</td><td><a href="https://github.com/zen-x15" target="_blank" rel="noopener">github.com/zen-x15</a></td></tr>
+          <tr><td>University</td><td>Universiti Teknologi Malaysia</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>AZ-25 is a preliminary part. Specifications improve with every project.</span>
+  <span>Rev. 0.5</span>
+</footer>
+</div>
+
+<script>
+/* Circuit board hero */
+(function(){
+  var cv=document.getElementById('board'); if(!cv||!cv.getContext) return;
+  var ctx=cv.getContext('2d');
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var W=0,H=0,dpr=1,layer=null,traces=[],ins=[],outs=[],pulses=[],chip=null,heat=0,col={};
+  var spawnT=0,running=false,visible=true,raf=0,prev=0,lastPtr=0;
+
+  function tok(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim();}
+  function readCol(){col={board:tok('--board'),trace:tok('--trace'),glow:tok('--glow'),chip:tok('--chip'),ink:tok('--chip-ink')};}
+  function rr(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();}
+  function mapPt(side,u,v){
+    if(side==='L') return [chip.x-u, chip.cy+v];
+    if(side==='R') return [chip.x+chip.w+u, chip.cy+v];
+    if(side==='T') return [chip.cx+v, chip.y-u];
+    return [chip.cx+v, chip.y+chip.h+u];
+  }
+  function build(){
+    var r=cv.getBoundingClientRect(); W=Math.max(1,r.width); H=Math.max(1,r.height);
+    dpr=Math.min(window.devicePixelRatio||1,2);
+    cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr);
+    var cw=Math.round(Math.max(84,Math.min(150,Math.min(W,H)*0.3)));
+    chip={w:cw,h:cw,cx:W/2,cy:H/2,x:W/2-cw/2,y:H/2-cw/2};
+    traces=[];ins=[];outs=[];
+    var narrow=W<520;
+    var plan=[['L',narrow?4:6,'in'],['T',narrow?3:4,'in'],['R',narrow?4:6,'out'],['B',narrow?3:4,'out']];
+    plan.forEach(function(p){
+      var side=p[0],n=p[1],io=p[2],hor=(side==='L'||side==='R');
+      var span=hor?chip.h:chip.w, room=hor?H:W;
+      var edge=hor?(W-chip.w)/2:(H-chip.h)/2;
+      var endU=io==='out'?edge-18:edge+4;
+      var pitch=span/(n+1), maxO=Math.max(1,pitch*(n-1)/2), stub=12;
+      var spread=Math.min((room/2-16)/maxO, 1+(endU-stub-18)/maxO, 2.8);
+      if(!(spread>1)) spread=1;
+      for(var i=0;i<n;i++){
+        var o=(i-(n-1)/2)*pitch, T=o*spread, dd=Math.abs(T-o);
+        var loc=(stub+dd<endU)?[[0,o],[stub,o],[stub+dd,T],[endU,T]]:[[0,o],[endU,o]];
+        var pts=loc.map(function(q){return mapPt(side,q[0],q[1]);});
+        if(io==='in') pts.reverse();
+        var cum=[0];
+        for(var k=1;k<pts.length;k++) cum.push(cum[k-1]+Math.hypot(pts[k][0]-pts[k-1][0],pts[k][1]-pts[k-1][1]));
+        var tr={pts:pts,cum:cum,len:cum[cum.length-1],io:io,glow:0};
+        traces.push(tr); (io==='in'?ins:outs).push(tr);
+      }
+    });
+    drawLayer();
+  }
+  function drawLayer(){
+    layer=document.createElement('canvas'); layer.width=cv.width; layer.height=cv.height;
+    var g=layer.getContext('2d'); g.setTransform(dpr,0,0,dpr,0,0);
+    g.fillStyle=col.board; g.fillRect(0,0,W,H);
+    g.fillStyle=col.trace; g.globalAlpha=.13;
+    for(var x=8;x<W;x+=16) for(var y=8;y<H;y+=16) g.fillRect(x-.75,y-.75,1.5,1.5);
+    g.globalAlpha=.6; g.strokeStyle=col.trace; g.lineWidth=2; g.lineJoin='round'; g.lineCap='round';
+    traces.forEach(function(t){g.beginPath();g.moveTo(t.pts[0][0],t.pts[0][1]);for(var k=1;k<t.pts.length;k++)g.lineTo(t.pts[k][0],t.pts[k][1]);g.stroke();});
+    g.globalAlpha=.85; g.lineWidth=1.6;
+    traces.forEach(function(t){
+      if(t.pts.length!==4) return;
+      var v=t.pts[t.io==='in'?1:2];
+      g.beginPath(); g.arc(v[0],v[1],3.2,0,Math.PI*2); g.fillStyle=col.board; g.fill(); g.stroke();
+    });
+    g.strokeStyle=col.glow; g.lineWidth=1.5; g.globalAlpha=.9;
+    outs.forEach(function(t){var e=t.pts[t.pts.length-1];g.beginPath();g.arc(e[0],e[1],6,0,Math.PI*2);g.fillStyle=col.board;g.fill();g.stroke();});
+    g.globalAlpha=1; rr(g,chip.x,chip.y,chip.w,chip.h,8); g.fillStyle=col.chip; g.fill();
+    g.globalAlpha=.5; g.strokeStyle=col.trace; g.lineWidth=1; rr(g,chip.x+6,chip.y+6,chip.w-12,chip.h-12,5); g.stroke();
+    g.globalAlpha=.7; g.fillStyle=col.ink; g.beginPath(); g.arc(chip.x+15,chip.y+15,3,0,Math.PI*2); g.fill();
+    g.globalAlpha=1; g.textAlign='center'; g.textBaseline='middle';
+    g.font='600 '+Math.round(chip.w*.17)+'px "IBM Plex Mono", ui-monospace, monospace';
+    g.fillText('AZ-25',chip.cx,chip.cy-chip.w*.07);
+    g.globalAlpha=.7; g.font='500 '+Math.round(chip.w*.095)+'px "IBM Plex Sans", system-ui, sans-serif';
+    g.fillText('AI + EEE',chip.cx,chip.cy+chip.w*.15);
+    g.globalAlpha=1;
+  }
+  function at(t,d){
+    if(d<=0) return t.pts[0];
+    if(d>=t.len) return t.pts[t.pts.length-1];
+    for(var k=1;k<t.cum.length;k++){
+      if(d<=t.cum[k]){var seg=t.cum[k]-t.cum[k-1],f=seg?(d-t.cum[k-1])/seg:0,a=t.pts[k-1],b=t.pts[k];return [a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f];}
+    }
+    return t.pts[t.pts.length-1];
+  }
+  function pick(a){return a[Math.floor(Math.random()*a.length)];}
+  function spawn(t,delay){if(!t)return;var sp=150+Math.random()*90;pulses.push({t:t,d:-(delay||0)*sp,sp:sp});}
+  function placeStatic(){
+    ins.slice(0,5).forEach(function(t,i){pulses.push({t:t,d:t.len*(.3+.12*i),sp:0});});
+    heat=.6; if(outs[1]) outs[1].glow=1; if(outs[4]) outs[4].glow=.7;
+  }
+  function step(dt){
+    spawnT-=dt;
+    if(spawnT<=0){spawn(pick(ins));spawnT=.35+Math.random()*.55;}
+    for(var i=pulses.length-1;i>=0;i--){
+      var p=pulses[i]; p.d+=p.sp*dt;
+      if(p.d>=p.t.len){
+        if(p.t.io==='in'){heat=Math.min(1,heat+.3);spawn(pick(outs),.12+Math.random()*.2);}
+        else p.t.glow=1;
+        pulses.splice(i,1);
+      }
+    }
+    heat*=Math.exp(-dt*2.2);
+    outs.forEach(function(t){t.glow*=Math.exp(-dt*2.6);});
+  }
+  function draw(){
+    if(!layer) return;
+    ctx.setTransform(1,0,0,1,0,0); ctx.drawImage(layer,0,0); ctx.setTransform(dpr,0,0,dpr,0,0);
+    if(heat>.01){
+      ctx.save(); ctx.globalAlpha=Math.min(1,heat*.7); ctx.shadowColor=col.glow; ctx.shadowBlur=26*heat;
+      ctx.strokeStyle=col.glow; ctx.lineWidth=2; rr(ctx,chip.x,chip.y,chip.w,chip.h,8); ctx.stroke(); ctx.restore();
+    }
+    outs.forEach(function(t){
+      if(t.glow<.02) return;
+      var e=t.pts[t.pts.length-1];
+      ctx.save(); ctx.globalAlpha=t.glow; ctx.fillStyle=col.glow; ctx.shadowColor=col.glow; ctx.shadowBlur=16;
+      ctx.beginPath(); ctx.arc(e[0],e[1],5,0,Math.PI*2); ctx.fill(); ctx.restore();
+    });
+    ctx.save(); ctx.fillStyle=col.glow;
+    pulses.forEach(function(p){
+      if(p.d<0) return;
+      for(var k=8;k>=1;k--){
+        var dk=p.d-k*4; if(dk<0) continue;
+        var q=at(p.t,dk); ctx.globalAlpha=(1-k/9)*.5; ctx.beginPath(); ctx.arc(q[0],q[1],1.8,0,Math.PI*2); ctx.fill();
+      }
+      var h=at(p.t,p.d); ctx.globalAlpha=1; ctx.shadowColor=col.glow; ctx.shadowBlur=12;
+      ctx.beginPath(); ctx.arc(h[0],h[1],2.8,0,Math.PI*2); ctx.fill(); ctx.shadowBlur=0;
+    });
+    ctx.restore();
+  }
+  function frame(now){
+    raf=0; if(!running) return;
+    var dt=prev?Math.min(.05,(now-prev)/1000):0; prev=now;
+    step(dt); draw(); raf=requestAnimationFrame(frame);
+  }
+  function start(){if(reduce||running||!visible||document.hidden)return;running=true;prev=0;raf=requestAnimationFrame(frame);}
+  function stop(){running=false;if(raf)cancelAnimationFrame(raf);raf=0;}
+  function rebuild(){
+    readCol();
+    var r=cv.getBoundingClientRect();
+    if(!traces.length||Math.abs(r.width-W)>.5||Math.abs(r.height-H)>.5){build();pulses=[];if(reduce)placeStatic();}
+    else drawLayer();
+    draw();
+  }
+  function poke(e,n){
+    if(reduce) return;
+    var r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,best=null,bd=Infinity;
+    traces.forEach(function(t){t.pts.forEach(function(p){var d=(p[0]-x)*(p[0]-x)+(p[1]-y)*(p[1]-y);if(d<bd){bd=d;best=t;}});});
+    for(var i=0;i<n;i++) spawn(best,i*.12);
+    start();
+  }
+
+  rebuild();
+  if(!reduce){ins.forEach(function(t,i){spawn(t,i*.09);}); start();}
+
+  cv.addEventListener('pointermove',function(e){var now=performance.now();if(now-lastPtr<110)return;lastPtr=now;poke(e,1);});
+  cv.addEventListener('pointerdown',function(e){poke(e,3);});
+  if('IntersectionObserver' in window){new IntersectionObserver(function(es){visible=es[0].isIntersecting;if(visible)start();else stop();}).observe(cv);}
+  document.addEventListener('visibilitychange',function(){if(document.hidden)stop();else start();});
+  var rt; function later(){clearTimeout(rt);rt=setTimeout(rebuild,120);}
+  if('ResizeObserver' in window) new ResizeObserver(later).observe(cv); else window.addEventListener('resize',later);
+  if(window.matchMedia){var mq=matchMedia('(prefers-color-scheme: dark)');if(mq.addEventListener)mq.addEventListener('change',rebuild);}
+  new MutationObserver(rebuild).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(rebuild);
+})();
+
+/* Figure 1: fuzzy membership */
+(function(){
+  var t=document.getElementById('temp'),mk=document.getElementById('mk'),tv=document.getElementById('tv'),out=document.getElementById('mem');
+  if(!t) return;
+  function draw(){
+    var x=parseFloat(t.value);
+    var c=x<=15?1:x>=25?0:(25-x)/10;
+    var w=x<=20||x>=34?0:x<27?(x-20)/7:(34-x)/7;
+    var h=x>=35?1:x<=29?0:(x-29)/6;
+    var px=30+(x-15)*21.6;
+    mk.setAttribute('x1',px); mk.setAttribute('x2',px);
+    tv.textContent=x;
+    out.textContent=x+' °C is '+c.toFixed(2)+' cold, '+w.toFixed(2)+' warm and '+h.toFixed(2)+' hot.';
+  }
+  t.addEventListener('input',draw); draw();
+})();
+
+/* Copy email */
+(function(){
+  var btn=document.getElementById('copy'),addr=document.getElementById('addr'),msg=document.getElementById('copied');
+  if(!btn) return;
+  function sel(){var r=document.createRange();r.selectNodeContents(addr);var s=window.getSelection();s.removeAllRanges();s.addRange(r);msg.textContent='Selected. Copy it with your keyboard or menu.';}
+  btn.addEventListener('click',function(){
+    try{navigator.clipboard.writeText(addr.textContent).then(function(){msg.textContent='Copied';},sel);}catch(e){sel();}
+  });
+})();
+</script>
+</body>
+</html>
